@@ -319,7 +319,7 @@ def cache_dir(persistent_dir: Path | None):
         my_dir
         >>> with cache_dir(None) as root_dir:
         ...     print(str(root_dir))
-        /tmp/...
+        /.../tmp...
     """
     if persistent_dir:
         yield Path(persistent_dir)

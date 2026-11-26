@@ -237,7 +237,7 @@ def tempdir_ctx(cfg: DictConfig) -> Path:
     Examples:
         >>> with tempdir_ctx({"temp_dir": None}) as temp_dir:
         ...     print(temp_dir)
-        /tmp/...
+        /.../tmp...
 
     We can also specify a directory to use as the temporary directory (in this test, that directory is
     likewise specified within a temporary directory, just to ensure the test cleans up after itself; the

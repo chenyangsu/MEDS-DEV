@@ -131,12 +131,12 @@ class Result:
         ...     Result.from_json(Path(d) / "nonexistent.json")
         Traceback (most recent call last):
             ...
-        FileNotFoundError: /tmp/tmp.../nonexistent.json does not exist.
+        FileNotFoundError: /.../tmp.../nonexistent.json does not exist.
         >>> with tempfile.TemporaryDirectory() as d:
         ...     Result.from_json(d)
         Traceback (most recent call last):
             ...
-        ValueError: /tmp/tmp... is not a file.
+        ValueError: /.../tmp... is not a file.
         >>> with tempfile.NamedTemporaryFile(suffix=".json") as fp:
         ...     fp.write(b"not JSON")
         ...     Result.from_json(fp.name)
@@ -155,7 +155,7 @@ class Result:
         ...     result.to_json(Path(fp.name), do_overwrite=False)
         Traceback (most recent call last):
             ...
-        FileExistsError: /tmp/tmp...json already exists. Set do_overwrite=True to overwrite.
+        FileExistsError: /.../tmp...json already exists. Set do_overwrite=True to overwrite.
 
         Though attempting to overwrite a directory will always raise an error:
 
@@ -163,7 +163,7 @@ class Result:
         ...     result.to_json(Path(d), do_overwrite=True)
         Traceback (most recent call last):
             ...
-        ValueError: /tmp/tmp... is not a file.
+        ValueError: /.../tmp... is not a file.
 
         If you don't specify a version, the current package version will be used:
 
